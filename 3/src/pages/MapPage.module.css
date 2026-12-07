@@ -1,0 +1,249 @@
+/* マップは最初の画面なので、上の余白を詰めて地図を早く見せる */
+.page {
+  padding-top: var(--space-4);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+}
+
+.titleNote {
+  font-size: var(--fs-xs);
+  color: var(--color-text-sub);
+}
+
+.notice {
+  display: flex;
+  gap: var(--space-2);
+  max-width: 1100px;
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-text);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+}
+
+.shortcuts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  max-width: 1100px;
+  margin-top: var(--space-4);
+}
+
+.shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  text-align: center;
+}
+
+.shortcut svg {
+  color: var(--color-accent);
+}
+
+.shortcut:hover {
+  border-color: var(--color-accent);
+}
+
+@media (min-width: 640px) {
+  .shortcut {
+    flex-direction: row;
+    justify-content: center;
+    font-size: var(--fs-sm);
+  }
+}
+
+.noticeIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* スマホでは地図が小さくなりすぎないよう、横スクロールにする */
+.mapScroller {
+  margin: var(--space-3) calc(var(--space-4) * -1) 0;
+  padding: 0 var(--space-4);
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+@media (min-width: 640px) {
+  .mapScroller {
+    margin-left: 0;
+    margin-right: 0;
+    padding: 0;
+  }
+}
+
+.map {
+  position: relative;
+  /* スマホでは地図を画面いっぱいの大きさにして横スクロール（Figma のマップ画面に近い見え方） */
+  min-width: 860px;
+  max-width: 1100px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: #efe9de;
+}
+
+.mapImage {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.area {
+  cursor: pointer;
+  outline: none;
+}
+
+.area polygon {
+  fill: var(--color-accent);
+  fill-opacity: 0.08;
+  stroke: var(--color-accent);
+  stroke-width: 3;
+  stroke-dasharray: 12 10;
+  stroke-opacity: 0.55;
+  transition:
+    fill-opacity var(--duration) var(--ease),
+    stroke-opacity var(--duration) var(--ease);
+}
+
+.area:hover polygon,
+.area:focus-visible polygon {
+  fill-opacity: 0.18;
+  stroke-opacity: 0.9;
+}
+
+.selected polygon {
+  fill-opacity: 0.24;
+  stroke-opacity: 1;
+  stroke-dasharray: none;
+  stroke-width: 5;
+}
+
+.dimmed polygon {
+  fill-opacity: 0.02;
+  stroke-opacity: 0.25;
+}
+
+.dimmed .bubble {
+  opacity: 0.55;
+}
+
+.bubble rect {
+  fill: var(--color-surface);
+  stroke: var(--color-accent);
+  stroke-width: 3;
+}
+
+.selected .bubble rect {
+  fill: var(--color-accent);
+}
+
+.bubbleCode {
+  fill: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.bubbleCount {
+  fill: var(--color-text);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.selected .bubbleCode,
+.selected .bubbleCount {
+  fill: #fff;
+}
+
+.scrollHint {
+  margin-top: var(--space-2);
+  font-size: var(--fs-xs);
+  color: var(--color-text-faint);
+}
+
+@media (min-width: 900px) {
+  .scrollHint {
+    display: none;
+  }
+}
+
+.areaList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: var(--space-2);
+  max-width: 1100px;
+  margin-top: var(--space-4);
+}
+
+.areaChip {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: 10px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  text-align: left;
+  transition:
+    border-color var(--duration) var(--ease),
+    background-color var(--duration) var(--ease);
+}
+
+.areaChip:hover {
+  border-color: var(--color-accent);
+}
+
+.areaChip[aria-checked='true'] {
+  border-color: var(--color-accent);
+  background: var(--color-accent-soft);
+}
+
+.chipCode {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.chipName {
+  flex: 1;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+}
+
+.chipCount {
+  font-size: var(--fs-xs);
+  color: var(--color-text-sub);
+  font-variant-numeric: tabular-nums;
+}
