@@ -53,7 +53,7 @@ export function MapPage() {
       <div className={styles.notice} role="note">
         <ShieldCheck size={16} className={styles.noticeIcon} aria-hidden />
         <p>
-          猫を見かけた場所を、みんなでエリアごとに共有する地図です。見かけたら、遠くから静かに見守ってください（追いかけない・餌をあげない・大勢で囲まない）。
+          猫を見かけた場所を、みんなでエリアごとに共有する地図です。猫に会うときは、マナーを守ってください。
         </p>
       </div>
 
