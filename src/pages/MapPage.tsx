@@ -47,7 +47,8 @@ export function MapPage() {
       <div className={styles.notice} role="note">
         <ShieldCheck size={16} className={styles.noticeIcon} aria-hidden />
         <p>
-          猫の安全のため、場所はエリア単位だけで、投稿から{AREA_DELAY_DAYS}日以内の写真は出しません。猫を探しに行ったり追いかけたりしないでください。
+          猫を見つけるのは大歓迎です。見かけたら、遠くから静かに見守ってください（追いかけない・餌をあげない・大勢で囲まない）。
+          猫の今いる場所が広まらないよう、場所はエリア単位で、投稿から{AREA_DELAY_DAYS}日たってから地図に出します。
         </p>
       </div>
 

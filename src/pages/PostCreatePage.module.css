@@ -326,3 +326,14 @@ button.drop:hover,
   gap: var(--space-3);
   margin-top: var(--space-5);
 }
+
+/* どこに載るかの説明（投稿の入口が複数あってもわかるように） */
+.whereNote {
+  margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-beige);
+  font-size: var(--fs-xs);
+  line-height: 1.6;
+  color: var(--color-text-sub);
+}

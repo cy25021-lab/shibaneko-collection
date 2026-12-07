@@ -69,10 +69,18 @@ export function CatProfilePage() {
           <h1 className={styles.name}>{c.name}</h1>
           <p className={c.description ? styles.description : styles.descriptionEmpty}>{c.description ?? `紹介文：${NO_INFO}`}</p>
           <CatInfoList cat={c} />
-          <p className={styles.policy}>プロフィールには確認できた情報だけを載せています。気づいたことは写真のキャプションでシェアしてください。</p>
-          <LinkButton to={`/post?cat=${c.id}`} icon={<Camera size={17} />}>
-            {c.name}の写真を投稿
-          </LinkButton>
+          <p className={styles.policy}>
+            プロフィール（特徴・性格など）は、確認できた情報だけを管理者がまとめています。気づいたことは写真のキャプションでシェアしてください。
+          </p>
+          <div className={styles.postBox}>
+            <LinkButton to={`/post?cat=${c.id}`} icon={<Camera size={17} />}>
+              {c.name}の写真を投稿
+            </LinkButton>
+            {/* 「図鑑用の別の投稿」があるように見えないよう、ふつうの投稿と同じであることを書いておく */}
+            <p className={styles.postHint}>
+              ふつうの投稿と同じです。「{c.name}」を選んだ状態で投稿画面が開き、写真はアルバムとこのページの両方に載ります。
+            </p>
+          </div>
         </div>
       </section>
 

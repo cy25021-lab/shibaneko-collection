@@ -224,6 +224,11 @@ export function PostCreatePage() {
           次へ <ChevronRight size={18} aria-hidden />
         </button>
       </div>
+      {/* 投稿の入口は「投稿」タブと猫の図鑑ページの2つあるが、中身は同じ投稿であることを伝える */}
+      <p className={styles.whereNote}>
+        {selectedCat ? `「${selectedCat.name}」を選んだ状態で開いています。` : ''}
+        投稿した写真は、アルバム・その猫の図鑑ページ・マップ（エリアを選んだとき）に載ります。どこから投稿しても同じ投稿です。
+      </p>
 
       <div className={styles.pickBody}>
         <div className={styles.mediaCol}>

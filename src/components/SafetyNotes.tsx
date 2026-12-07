@@ -2,9 +2,15 @@ import { Footprints, HandHeart, MapPinOff, UserRoundX } from 'lucide-react';
 import styles from './SafetyNotes.module.css';
 
 const NOTES = [
-  { icon: HandHeart, text: '猫に餌をあげたり、追いかけたり、無理に近づいたりしないでください。猫の安全と大学のルールが最優先です。' },
+  {
+    icon: HandHeart,
+    text: '猫を見かけたら、遠くから静かに見守りましょう。餌をあげたり、追いかけたり、無理に近づいたりしないでください。猫の安全と大学のルールが最優先です。',
+  },
   { icon: Footprints, text: 'フラッシュや大きな音は使わず、猫が嫌がったら撮影をやめましょう。' },
-  { icon: MapPinOff, text: '猫のいる場所は書かないでください。写真の位置情報は投稿前に自動で取り除きます。' },
+  {
+    icon: MapPinOff,
+    text: '撮った場所はキャプションに細かく書かず、「撮影したエリア」で選んでください（地図には投稿から3日後に出ます）。写真の位置情報は投稿前に自動で取り除きます。',
+  },
   { icon: UserRoundX, text: '人の顔や個人情報が写った写真、他人が撮った写真は載せないでください。' },
 ];
 
