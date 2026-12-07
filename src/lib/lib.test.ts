@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAreaVisible } from './areas';
+import { CAMPUS_AREAS, findArea } from './areas';
 import { pickForDate } from './daily';
 import { formatDate, formatRelativeTime, todayISODate } from './format';
 import { fitWithin } from './image';
@@ -83,11 +83,11 @@ describe('format', () => {
   });
 });
 
-describe('isAreaVisible（エリアの公開）', () => {
-  it('投稿から3日たつまではエリアを出さない', () => {
-    const now = new Date('2026-12-07T12:00:00');
-    expect(isAreaVisible('2026-12-05T12:00:00', now)).toBe(false);
-    expect(isAreaVisible('2026-12-04T12:00:00', now)).toBe(true);
+describe('areas（芝猫マップのエリア）', () => {
+  it('バス乗り場を含む7エリアがあり、id で探せる', () => {
+    expect(CAMPUS_AREAS.map((a) => a.code)).toEqual(['A', 'B', 'C', 'D', 'E', 'F', 'G']);
+    expect(findArea('area-f')?.name).toContain('スクールバス');
+    expect(findArea('nope')).toBeNull();
   });
 });
 

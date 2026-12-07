@@ -2,7 +2,8 @@
  * 仮データ API（プロトタイプ用）。データはこの端末の localStorage に保存し、再読み込みしても残る。
  * ログイン中のユーザーは常にサンプルの「sample_me」として扱う（認証は Phase 2）。
  */
-import { findArea, isAreaVisible } from '../../areas';
+import { findArea } from '../../areas';
+import type { AreaSummary } from '../../areas';
 import { AppError } from '../../errors';
 import { validateCaption, validateComment, validateTakenOn, validateUsername, validateBio } from '../../validation';
 import { PAGE_SIZE } from '../types';
@@ -44,11 +45,10 @@ export const mockCurrentUser = (): Profile => ({ ...db.me });
 const wait = (ms = 300) => new Promise((r) => setTimeout(r, ms + Math.random() * 200));
 const clone = <T,>(v: T): T => ({ ...v });
 
-/** 画面に返す形にする。エリアは投稿から3日たつまで隠す（Supabase 版ではビューで同じことをする） */
+/** 画面に返す形にする（自分がいいね・お気に入りしたかを付ける） */
 function withMine(p: Post): Post {
   return {
     ...p,
-    areaId: p.areaId && isAreaVisible(p.createdAt) ? p.areaId : null,
     likedByMe: likes.has(p.id),
     favoritedByMe: favorites.has(p.id),
   };
@@ -72,7 +72,7 @@ export const mockApi: DataApi = {
   async listPosts({ cat = null, sort = 'new', userId, likedBy, favoritedBy, area, createdBefore, cursor, limit = PAGE_SIZE }) {
     await wait();
     let list = db.posts.slice();
-    if (area) list = list.filter((p) => p.areaId === area && isAreaVisible(p.createdAt));
+    if (area) list = list.filter((p) => p.areaId === area);
     if (cat === 'uncategorized') list = list.filter((p) => p.catId === null);
     else if (cat) list = list.filter((p) => p.catId === cat);
     if (userId) list = list.filter((p) => p.userId === userId);
@@ -92,13 +92,16 @@ export const mockApi: DataApi = {
     return p ? withMine(p) : null;
   },
 
-  async countPostsByArea() {
+  async summarizeAreas() {
     await wait(200);
-    const counts: Record<string, number> = {};
+    const result: Record<string, AreaSummary> = {};
     for (const p of db.posts) {
-      if (p.areaId && isAreaVisible(p.createdAt)) counts[p.areaId] = (counts[p.areaId] ?? 0) + 1;
+      if (!p.areaId) continue;
+      const s = (result[p.areaId] ??= { count: 0, latestAt: null });
+      s.count++;
+      if (!s.latestAt || p.createdAt > s.latestAt) s.latestAt = p.createdAt;
     }
-    return counts;
+    return result;
   },
 
   async createPost({ image, width, height, catId, caption, takenOn, areaId }) {

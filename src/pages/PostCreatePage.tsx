@@ -14,7 +14,7 @@ import { TextField } from '../components/ui/TextField';
 import { useToast } from '../components/ui/Toast';
 import { useAsync } from '../hooks/useAsync';
 import { api } from '../lib/api';
-import { AREA_DELAY_DAYS, CAMPUS_AREAS, findArea } from '../lib/areas';
+import { CAMPUS_AREAS, findArea } from '../lib/areas';
 import { toMessage } from '../lib/errors';
 import { todayISODate } from '../lib/format';
 import { processImage } from '../lib/image';
@@ -158,7 +158,7 @@ export function PostCreatePage() {
           <PhotoDates takenOn={takenOn || null} createdAt={new Date().toISOString()} />
           <p className={styles.muted}>
             {selectedArea
-              ? `撮影エリア：${selectedArea.code} ${selectedArea.name}（マップには投稿から${AREA_DELAY_DAYS}日後に表示されます）`
+              ? `撮影エリア：${selectedArea.code} ${selectedArea.name}（投稿するとマップのこのエリアに載ります）`
               : '撮影エリア：選ばない'}
           </p>
           <p className={styles.muted}>投稿日時は「投稿する」を押した時刻が自動で入ります。</p>
@@ -359,7 +359,7 @@ function DetailsFields(props: {
               ))}
             </div>
             <p className={styles.areaHint}>
-              大まかなエリアだけを記録します（正確な場所は保存しません）。マップには投稿から{AREA_DELAY_DAYS}日後に表示されます。
+              猫を見かけたエリアを選ぶと、マップでみんなに共有されます（正確な場所は保存しません）。
             </p>
           </fieldset>
 

@@ -60,7 +60,6 @@ export function PostDetailPage() {
   }
 
   const isOwner = user?.id === post.userId;
-  // API は投稿から3日たつまで areaId を返さない
   const area = findArea(post.areaId);
 
   const remove = async () => {

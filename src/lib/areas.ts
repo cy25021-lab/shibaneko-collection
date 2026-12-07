@@ -111,9 +111,10 @@ export function findArea(id: string | null | undefined): CampusArea | null {
   return CAMPUS_AREAS.find((a) => a.id === id) ?? null;
 }
 
-/** 投稿から何日たてばエリアを公開するか（猫の「今いる場所」をわからなくするため） */
-export const AREA_DELAY_DAYS = 3;
-
-export function isAreaVisible(createdAt: string, now: Date = new Date()): boolean {
-  return now.getTime() - new Date(createdAt).getTime() >= AREA_DELAY_DAYS * 24 * 60 * 60 * 1000;
+/** エリアごとのまとめ（地図の吹き出しと一覧で使う） */
+export interface AreaSummary {
+  /** そのエリアで撮られた写真の枚数 */
+  count: number;
+  /** いちばん新しい投稿の日時（どのくらい最近見かけたかの目安） */
+  latestAt: string | null;
 }

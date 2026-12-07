@@ -3,6 +3,7 @@
  * Phase 1 は mock 実装、Phase 2 で同じ DataApi の形の Supabase 実装を作って差し替える。
  * 画面側は DataApi だけを使い、mock / Supabase の違いを意識しない。
  */
+import type { AreaSummary } from '../areas';
 
 export interface Profile {
   id: string;
@@ -46,10 +47,7 @@ export interface Post {
   caption: string;
   /** 撮影日（YYYY-MM-DD、任意） */
   takenOn: string | null;
-  /**
-   * 大まかなエリア（任意）。投稿から3日たつまでは null で返す（猫の今いる場所を出さないため）。
-   * 正確な地点・座標は持たない。
-   */
+  /** 大まかなエリア（任意）。正確な地点・座標は持たない */
   areaId: string | null;
   /** 投稿日時（自動） */
   createdAt: string;
@@ -126,7 +124,7 @@ export interface ListPostsParams {
   userId?: string;
   likedBy?: string;
   favoritedBy?: string;
-  /** エリアで絞り込む（公開済み＝投稿から3日以上たったものだけが対象） */
+  /** エリアで絞り込む */
   area?: string;
   /** この日時より前に投稿されたものだけ（振り返り用） */
   createdBefore?: string;
@@ -163,8 +161,8 @@ export interface DataApi {
 
   listPosts(params: ListPostsParams): Promise<Page<Post>>;
   getPost(id: string): Promise<Post | null>;
-  /** エリアごとの写真の枚数（公開済みのものだけ）。キーはエリアの id */
-  countPostsByArea(): Promise<Record<string, number>>;
+  /** エリアごとの写真の枚数といちばん新しい投稿の日時。キーはエリアの id */
+  summarizeAreas(): Promise<Record<string, AreaSummary>>;
   createPost(input: NewPostInput): Promise<Post>;
   deletePost(id: string): Promise<void>;
 

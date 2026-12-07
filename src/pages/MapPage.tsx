@@ -5,18 +5,19 @@ import { PhotoFeed } from '../components/photo/PhotoFeed';
 import { EmptyState } from '../components/ui/EmptyState';
 import { useAsync } from '../hooks/useAsync';
 import { api } from '../lib/api';
-import { AREA_DELAY_DAYS, CAMPUS_AREAS, MAP_SIZE, findArea } from '../lib/areas';
+import { CAMPUS_AREAS, MAP_SIZE, findArea } from '../lib/areas';
+import { formatRelativeTime } from '../lib/format';
 import page from './Page.module.css';
 import styles from './MapPage.module.css';
 
 /**
  * 芝猫マップ：キャンパスを大まかなエリアに分け、エリアごとの写真の枚数を出す。
- * 正確な地点やピンは出さない。投稿から3日以内の写真は数えない。
+ * 猫を見かけた場所をみんなで共有するための地図。ただし正確な地点やピンは出さない（エリア単位）。
  */
 export function MapPage() {
   const [params, setParams] = useSearchParams();
   const selected = findArea(params.get('area'));
-  const counts = useAsync(() => api.countPostsByArea(), []);
+  const summary = useAsync(() => api.summarizeAreas(), []);
 
   const select = (id: string | null) => {
     const next = new URLSearchParams(params);
@@ -25,7 +26,12 @@ export function MapPage() {
     setParams(next, { replace: true });
   };
 
-  const countOf = (id: string) => counts.data?.[id] ?? 0;
+  const countOf = (id: string) => summary.data?.[id]?.count ?? 0;
+  /** いちばん新しい投稿が「いつ」か（最近どのあたりで見かけられているかの目安） */
+  const latestOf = (id: string) => {
+    const at = summary.data?.[id]?.latestAt;
+    return at ? `最新 ${formatRelativeTime(at)}` : 'まだなし';
+  };
 
   // スマホでは地図を大きく表示して横スクロールにする。最初はキャンパスの中央が見えるようにする
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -47,8 +53,7 @@ export function MapPage() {
       <div className={styles.notice} role="note">
         <ShieldCheck size={16} className={styles.noticeIcon} aria-hidden />
         <p>
-          猫を見つけるのは大歓迎です。見かけたら、遠くから静かに見守ってください（追いかけない・餌をあげない・大勢で囲まない）。
-          猫の今いる場所が広まらないよう、場所はエリア単位で、投稿から{AREA_DELAY_DAYS}日たってから地図に出します。
+          猫を見かけた場所を、みんなでエリアごとに共有する地図です。見かけたら、遠くから静かに見守ってください（追いかけない・餌をあげない・大勢で囲まない）。
         </p>
       </div>
 
@@ -82,7 +87,7 @@ export function MapPage() {
                       {a.code}
                     </text>
                     <text x={6} y={11} className={styles.bubbleCount}>
-                      {counts.loading ? '…' : n}
+                      {summary.loading ? '…' : n}
                     </text>
                   </g>
                 </g>
@@ -121,7 +126,16 @@ export function MapPage() {
           >
             <span className={styles.chipCode}>{a.code}</span>
             <span className={styles.chipName}>{a.name}</span>
-            <span className={styles.chipCount}>{counts.loading ? '…' : `${countOf(a.id)}枚`}</span>
+            <span className={styles.chipCount}>
+              {summary.loading ? (
+                '…'
+              ) : (
+                <>
+                  {countOf(a.id)}枚<br />
+                  {latestOf(a.id)}
+                </>
+              )}
+            </span>
           </button>
         ))}
       </div>
@@ -133,7 +147,7 @@ export function MapPage() {
               <div className={page.sectionTitle}>
                 <span className={page.sectionEn}>AREA {selected.code}</span>
                 <h2 className={page.sectionJa}>{selected.name}の写真</h2>
-                <p className={page.sectionNote}>新しい順（投稿から{AREA_DELAY_DAYS}日以上たった写真だけ）</p>
+                <p className={page.sectionNote}>新しい順（いちばん上が最近の投稿です）</p>
               </div>
             </div>
             <PhotoFeed

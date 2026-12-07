@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CAMPUS_AREAS, isAreaVisible } from '../../areas';
+import { CAMPUS_AREAS } from '../../areas';
 import { mockApi } from './index';
 
 describe('mockApi', () => {
@@ -52,17 +52,13 @@ describe('mockApi', () => {
     await expect(mockApi.deletePost(other.id)).rejects.toThrow('自分の投稿だけ削除できます。');
   });
 
-  it('投稿から3日以内の写真はエリアを返さず、マップの枚数にも数えない', async () => {
-    const { items } = await mockApi.listPosts({ limit: 100 });
-    const recent = items.filter((p) => !isAreaVisible(p.createdAt));
-    expect(recent.length).toBeGreaterThan(0);
-    expect(recent.every((p) => p.areaId === null)).toBe(true);
-
-    const counts = await mockApi.countPostsByArea();
+  it('エリアの枚数・最新の投稿日時が、そのエリアの写真一覧と一致する（投稿直後から載る）', async () => {
+    const summary = await mockApi.summarizeAreas();
     for (const area of CAMPUS_AREAS) {
       const listed = await mockApi.listPosts({ area: area.id, limit: 100 });
-      expect(listed.items.length).toBe(counts[area.id] ?? 0);
-      expect(listed.items.every((p) => isAreaVisible(p.createdAt) && p.areaId === area.id)).toBe(true);
+      expect(listed.items.length).toBe(summary[area.id]?.count ?? 0);
+      expect(listed.items.every((p) => p.areaId === area.id)).toBe(true);
+      expect(summary[area.id]?.latestAt ?? null).toBe(listed.items[0]?.createdAt ?? null);
     }
   });
 
