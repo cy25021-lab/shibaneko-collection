@@ -28,13 +28,11 @@ npm run dev
 
 ## スマホで試す
 
-**方法1：公開したプロトタイプを開く（おすすめ）**
-スマホのブラウザで https://claude.ai/artifact/2h8ZMrohqw4i7JhYmPst7v を開き、claude.ai にサインインします（今は本人だけが見られます）。
-作り直したときは次のコマンドでビルドし、`dist-prototype/` の中身を公開し直します。
+**方法1：GitHub Pages で開く（おすすめ・ログイン不要）**
+スマホのブラウザで https://cy25021-lab.github.io/shibaneko-collection/ を開きます（誰でも見られます）。
+`main` に変更を送ると、GitHub Actions（`.github/workflows/deploy-prototype.yml`）がテストとプロトタイプ用ビルド（`npm run build:prototype`）を行い、自動で更新します。
 
-```powershell
-npm run build:prototype
-```
+（claude.ai のアーティファクト https://claude.ai/artifact/2h8ZMrohqw4i7JhYmPst7v でも開けます。こちらは claude.ai へのサインインが必要で、自動では更新されません。）
 
 **方法2：同じ Wi‑Fi のスマホから開発中の画面を開く**
 
