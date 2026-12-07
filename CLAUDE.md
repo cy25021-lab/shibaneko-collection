@@ -6,7 +6,8 @@
 ## 進め方のルール
 - 報告・UI文言・エラーメッセージは日本語。
 - ユーザーは React / TypeScript / Supabase の初心者。ユーザー自身の操作が必要な場面では、どの画面で何を押すかまで案内する。
-- 開発環境は Windows（PowerShell）。git は未インストール（2026-11-30 時点）。
+- 開発環境は Windows（PowerShell）。git は 2026-12-07 に winget でインストール済み（GitHub CLI は未インストール）。
+- GitHub：https://github.com/cy25021-lab/shibaneko-collection（公開リポジトリ、ブランチ main）。コミットのメールは noreply（`294751640+cy25021-lab@users.noreply.github.com`、このリポジトリだけの設定）。Claude Code のシェルは対話できないので、ログインが必要な `git push` はターミナルパネルで実行する（認証は Git Credential Manager に保存済み）
 - 各Phaseの終わりに `npm run build` と `npm test` を実際に実行し、出力を確認してから報告する。実行していないテストを成功と書かない。
 - 中止した旧プロジェクト「芝浦キャンパスログ」（`ドキュメント\shibaura-campus-log`）のフォルダや Supabase プロジェクトは、削除も流用もしない。Supabase は新しいプロジェクトを使う。
 - 秘密情報は `.env.local`（git に含めない）。service_role キーはフロントエンドで絶対に使わない。
